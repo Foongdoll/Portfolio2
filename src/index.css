@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", "Times New Roman", serif;
+}
+
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 인쇄 시 사이드바/네비 숨김 */
+  .print-hide {
+    display: none !important;
+  }
+
+  /* 본문을 전체 폭으로 */
+  .print-full {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* 섹션을 페이지 단위로 분리 */
+  .print-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  /* 첫 섹션은 새 페이지 시작 금지 */
+  .print-page-first {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  /* 카드/블록이 페이지 중간에 찢어지지 않도록 */
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 인쇄에서 과한 효과 제거 */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* 배경/그라데이션은 단순화 */
+  .print-thumb {
+    background: #f4f4f4 !important;
+    border: 1px solid #ddd !important;
+  }
+
+  /* 섹션 간 여백 정리 (border 제거는 취향) */
+  section {
+    border: none !important;
+    padding-top: 10mm !important;
+    padding-bottom: 10mm !important;
+  }
+
+  /* 링크는 PDF에서 보이게(원치 않으면 이 블록 삭제) */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 10px;
+    color: #666;
+  }
+}
